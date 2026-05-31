@@ -1,0 +1,1046 @@
+/* ==========================================
+   1. المتغيرات والخطوط الأساسية (CSS Variables)
+   ========================================== */
+@import url('https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap');
+
+:root {
+    --primary: #064e3b;       /* الأخضر الزمردي الداكن */
+    --primary-light: #0d9488; /* التيل للتدرجات البصرية */
+    --secondary: #f59e0b;     /* الذهبي / العنبري للتمييز */
+    --secondary-hover: #d97706;
+    
+    --text-dark: #0f172a;
+    --text-muted: #64748b;
+    --text-light: #f8fafc;
+    
+    --bg-light: #f8fafc;
+    --bg-gray: #f1f5f9;
+    --bg-white: #ffffff;
+    --border-color: #e2e8f0;
+}
+
+/* ==========================================
+   2. ضبط العناصر العامة (General Reset)
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Cairo', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    line-height: 1.9; /* تفادي تداخل خط القاهرة الافتراضي */
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+    transition: all 0.3s ease;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ==========================================
+   3. حاويات التخطيط (Layout Containers)
+   ========================================== */
+.container {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+.grid-layout {
+    display: grid;
+    gap: 1.5rem;
+}
+
+.cols-3 {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+}
+
+.cols-4 {
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+}
+
+.section-padding {
+    padding: 5rem 0;
+}
+
+.bg-gray {
+    background-color: var(--bg-gray);
+}
+
+.margin-bottom-large {
+    margin-bottom: 3rem;
+}
+
+/* ==========================================
+   4. شريط الروابط السريعة العلوي (Top Bar)
+   ========================================== */
+.top-bar {
+    background-color: #022c22;
+    color: #a7f3d0;
+    font-size: 0.75rem;
+    padding: 0.6rem 0;
+}
+
+.top-bar-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.top-bar-links, .top-bar-actions {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.top-bar-links a:hover, .lang-btn:hover {
+    color: var(--secondary);
+}
+
+.separator {
+    color: #065f46;
+}
+
+.rector-btn {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--secondary);
+    padding: 0.25rem 0.75rem;
+    border-radius: 4px;
+    font-weight: bold;
+}
+
+.rector-btn:hover {
+    background-color: var(--secondary);
+    color: #022c22;
+}
+
+.lang-btn {
+    background: none;
+    border: none;
+    color: inherit;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* ==========================================
+   5. شريط الملاحة والهيدر الرئيسي (Main Nav)
+   ========================================== */
+.main-navigation {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background-color: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    transition: all 0.3s ease;
+}
+
+.main-navigation.scrolled {
+    background-color: #ffffff;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.logo-area {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+}
+
+.university-logo {
+    height: 60px;          /* ارتفاع مناسب يتناسق مع شريط الملاحة */
+    width: auto;           /* العرض يتمدد تلقائياً ليحافظ على الشكل البيضاوي دون تشويه */
+    object-fit: contain;   /* يضمن ظهور كافة تفاصيل الشعار كاملة دون قص */
+    display: block;
+    border-radius: 4px;    /* حواف ناعمة جداً غير حادة */
+}
+
+.university-name {
+    display: block;
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--primary);
+    line-height: 1.6;
+    margin-bottom: 3px;
+}
+
+.university-location {
+    display: block;
+    font-size: 0.75rem;
+    color: var(--secondary);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.nav-links {
+    display: flex;
+    gap: 1.5rem;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.nav-links a:hover {
+    color: var(--primary);
+}
+
+.active-link {
+    color: var(--primary);
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 0.25rem;
+}
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+/* ==========================================
+   6. الأزرار العامة (Buttons Styling)
+   ========================================== */
+.btn {
+    padding: 0.5rem 1.25rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    border: none;
+}
+
+.btn-primary {
+    background-color: var(--secondary);
+    color: var(--text-dark);
+}
+
+.btn-primary:hover {
+    background-color: var(--secondary-hover);
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background-color: var(--primary);
+    color: var(--text-light);
+}
+
+.btn-secondary:hover {
+    background-color: #043e2f;
+    transform: translateY(-1px);
+}
+
+.btn-outline {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: var(--text-light);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.btn-outline:hover {
+    background-color: rgba(255, 255, 255, 0.2);
+}
+
+.btn-large {
+    padding: 0.85rem 1.75rem;
+    font-size: 0.875rem;
+    border-radius: 12px;
+}
+
+/* زر القائمة للموبايل */
+.menu-toggle-btn {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.25rem;
+    color: var(--primary);
+    cursor: pointer;
+    padding: 0.5rem;
+}
+
+/* ==========================================
+   7. القسم الترحيبي الأصلي (Hero Section)
+   ========================================== */
+.hero-section {
+    position: relative;
+    padding: 6rem 0;
+    background: linear-gradient(135deg, #022c22 0%, #064e3b 50%, #0f766e 100%);
+    color: var(--text-light);
+    overflow: hidden;
+}
+
+.hero-content {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 4rem;
+    align-items: center;
+}
+
+.badge {
+    background-color: rgba(245, 158, 11, 0.15);
+    color: var(--secondary);
+    padding: 0.35rem 1rem;
+    border-radius: 50px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    display: inline-block;
+    margin-bottom: 1.5rem;
+}
+
+.hero-title {
+    font-size: 2.75rem;
+    font-weight: 800;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.hero-description {
+    color: #d1fae5;
+    font-size: 0.95rem;
+    line-height: 1.9;
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+}
+
+/* الإحصائيات */
+.stats-box {
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.stat-item {
+    padding-bottom: 0.5rem;
+}
+
+.stat-number {
+    display: block;
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--secondary);
+    margin-bottom: 0.25rem;
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: #a7f3d0;
+}
+
+.border-left {
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+    padding-left: 1rem;
+}
+
+.border-top {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 1rem;
+}
+
+/* ==========================================
+   8. بطاقات المنصات والأرضيات الرقمية
+   ========================================== */
+.section-header {
+    text-align: center;
+    margin-bottom: 3.5rem;
+}
+
+.section-header h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.75rem;
+}
+
+.section-header p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.card-link {
+    background-color: var(--bg-white);
+    border: 1px solid #f1f5f9;
+    padding: 2rem;
+    border-radius: 16px;
+    display: flex;
+    gap: 1.25rem;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.02);
+}
+
+.card-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+    border-color: rgba(6, 78, 59, 0.15);
+}
+
+.card-icon {
+    width: 48px;
+    height: 48px;
+    background-color: #ecfdf5;
+    color: var(--primary);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.25rem;
+    flex-shrink: 0;
+}
+
+.card-link:hover .card-icon {
+    background-color: var(--primary);
+    color: var(--bg-white);
+}
+
+.card-body h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 0.5rem;
+    line-height: 1.5;
+}
+
+.card-body p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.8;
+}
+
+/* ==========================================
+   9. بطاقات الكليات والمعاهد والملحقات
+   ========================================== */
+.sub-title {
+    display: block;
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    margin-bottom: 0.5rem;
+}
+
+.category-title {
+    font-size: 1.15rem;
+    font-weight: bold;
+    color: var(--primary);
+    border-right: 4px solid var(--secondary);
+    padding-right: 0.75rem;
+    margin-bottom: 1.5rem;
+}
+
+.faculty-card {
+    background-color: var(--bg-white);
+    border: 1px solid rgba(226, 232, 240, 0.8);
+    padding: 1.5rem;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    height: 100%;
+}
+
+.faculty-card h4 {
+    font-size: 0.875rem;
+    font-weight: 700;
+    color: var(--text-dark);
+    margin-bottom: 1.25rem;
+    line-height: 1.7;
+}
+
+.card-action {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.faculty-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+    border-color: var(--border-color);
+}
+
+.institute-card {
+    background-color: var(--primary);
+    color: var(--text-light);
+    border: none;
+}
+
+.institute-card h4 {
+    color: var(--text-light);
+}
+
+.institute-card .card-action {
+    color: var(--secondary);
+}
+
+.card-badge {
+    align-self: flex-start;
+    background-color: var(--secondary);
+    color: var(--text-dark);
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+.card-badge-outline {
+    align-self: flex-start;
+    background-color: var(--bg-gray);
+    color: var(--text-muted);
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 0.15rem 0.5rem;
+    border-radius: 4px;
+    margin-bottom: 0.75rem;
+}
+
+/* ==========================================
+   10. قسم الأخبار والمستجدات والأحداث
+   ========================================== */
+.section-header-flex {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3.5rem;
+}
+
+.section-header-flex h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: var(--primary);
+    margin-bottom: 0.5rem;
+}
+
+.section-header-flex p {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+}
+
+.view-all-link {
+    color: var(--primary);
+    font-weight: bold;
+    font-size: 0.85rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.view-all-link:hover {
+    color: var(--secondary);
+}
+
+.news-article {
+    background-color: var(--bg-white);
+    border: 1px solid #f1f5f9;
+    border-radius: 16px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.article-content {
+    padding: 1.75rem;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.article-badge {
+    align-self: flex-start;
+    font-size: 0.65rem;
+    font-weight: bold;
+    padding: 0.25rem 0.75rem;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+}
+
+.badge-green { background-color: #ecfdf5; color: #065f46; }
+.badge-amber { background-color: #fef3c7; color: #92400e; }
+.badge-red { background-color: #fef2f2; color: #991b1b; }
+
+.news-article h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--text-dark);
+    margin-bottom: 1rem;
+    line-height: 1.7;
+}
+
+.news-article p {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    line-height: 1.9;
+    margin-bottom: 1.5rem;
+    flex-grow: 1;
+}
+
+.read-more {
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--primary);
+    display: flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.read-more:hover {
+    color: var(--secondary);
+}
+
+/* ==========================================
+   11. الفوتر وتذييل الصفحة (Footer)
+   ========================================== */
+.footer {
+    background-color: #0f172a;
+    color: #94a3b8;
+    padding-top: 4.5rem;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.9fr 0.9fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3.5rem;
+}
+
+.footer-col h4 {
+    color: var(--bg-white);
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    line-height: 1.5;
+}
+
+.footer-col p {
+    font-size: 0.75rem;
+    line-height: 1.9;
+}
+
+.social-links {
+    display: flex;
+    gap: 0.75rem;
+}
+
+.social-links a {
+    width: 36px;
+    height: 36px;
+    background-color: rgba(255,255,255,0.03);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #94a3b8;
+}
+
+.social-links a:hover {
+    background-color: var(--secondary);
+    color: #0f172a;
+    border-color: var(--secondary);
+}
+
+.footer-links-list {
+    list-style: none;
+}
+
+.footer-links-list li {
+    margin-bottom: 0.75rem;
+}
+
+.footer-links-list a {
+    font-size: 0.75rem;
+    line-height: 1.6;
+}
+
+.footer-links-list a:hover {
+    color: var(--bg-white);
+}
+
+.contact-list {
+    list-style: none;
+}
+
+.contact-list li {
+    display: flex;
+    gap: 0.75rem;
+    font-size: 0.75rem;
+    margin-bottom: 1rem;
+    line-height: 1.8;
+}
+
+.contact-list i {
+    color: var(--secondary);
+    margin-top: 0.2rem;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding: 2rem 0;
+    text-align: center;
+    font-size: 0.7rem;
+}
+
+/* ==========================================
+   12. غطاء وقائمة الموبايل (من الأعلى بحواف قائمة ونصوص متوسطة)
+   ========================================== */
+
+/* الغطاء المعتم الافتراضي (تم جعل الخلفية شفافة تماماً لتبقى إضاءة الموقع كاملة وطبيعية) */
+.menu-backdrop {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    
+    /* خلفية شفافة بالكامل لمنع خفض الإضاءة أو تعتيم المحتوى */
+    background-color: transparent; 
+    
+    z-index: 9998;
+    opacity: 0;
+    
+    /* منع استجابة الغطاء للمس تماماً عندما يكون مغلقاً لتسهيل التمرير الطبيعي */
+    pointer-events: none; 
+    visibility: hidden;
+    
+    transition: opacity 0.3s ease, visibility 0.3s ease;
+}
+
+/* القائمة المنسدلة الافتراضية (مخفية فوق الشاشة دائماً) */
+.mobile-menu {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    max-height: 85vh;
+    background-color: #f2faf5;
+    z-index: 9999;
+    box-shadow: 0 10px 30px rgba(2, 44, 34, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center; 
+    
+    /* حواف حادة (قائمة) غير دائرية */
+    border-bottom-left-radius: 0 !important;
+    border-bottom-right-radius: 0 !important;
+    
+    /* إخفاء القائمة بالكامل فوق الشاشة بشكل افتراضي */
+    transform: translateY(-110%);
+    
+    /* إيقاف التفاعل كلياً مع القائمة لتمرير الكليكات عندما تكون مغلقة */
+    visibility: hidden;
+    pointer-events: none; 
+    
+    /* حركة انزلاق انسيابية من الأعلى */
+    transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1), visibility 0.4s; 
+}
+
+.mobile-menu.active {
+    transform: translateY(0);
+    visibility: visible;
+}
+
+/* ترويسة القائمة بلون متناسق وعرض كامل داخلي */
+.mobile-menu-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.2rem 1.5rem;
+    background-color: #e5f5ec;
+    border-bottom: 1px solid #d1ebd9;
+    width: 100%; /* تأخذ العرض الكامل لتتناسب مع القائمة */
+}
+
+.drawer-logo {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+}
+
+.logo-box-small {
+    width: 36px;
+    height: 36px;
+    background-color: var(--primary);
+    color: #ffffff;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+}
+
+.logo-text-small .uni-name {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: bold;
+    color: var(--primary);
+    line-height: 1.6;
+    margin-bottom: 2px;
+}
+
+.logo-text-small .uni-loc {
+    display: block;
+    font-size: 0.65rem;
+    color: var(--secondary);
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+/* زر إغلاق القائمة المطور */
+.close-menu-btn {
+    background-color: rgba(255, 255, 255, 0.8);
+    border: 1px solid #d1ebd9;
+    color: var(--text-muted);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.close-menu-btn:hover {
+    background-color: #fee2e2;
+    color: #ef4444;
+    border-color: #fee2e2;
+}
+
+/* جسم القائمة الداخلي للتمرير المريح */
+.mobile-menu-body {
+    flex-grow: 1;
+    padding: 2rem 2.5rem; /* تم زيادة الحشو الجانبي لمنع التصاق الخانات بالحواف */
+    overflow-y: auto;
+}
+
+/* عناوين الأقسام داخل القائمة */
+.menu-section-title {
+    display: block;
+    font-size: 0.68rem;
+    font-weight: 800;
+    color: #475569;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 1.2rem;
+    margin-top: 2rem;
+    text-align: center;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.menu-section-title:first-of-type {
+    margin-top: 0;
+}
+
+/* استهداف الروابط أياً كان هيكل الـ HTML لضمان توسيطها بنسبة 100% داخل الخانات */
+.mobile-menu > a,
+.mobile-menu-links a,
+.drawer-link {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important; /* التوسيط الأفقي للنصوص والأيقونات */
+    text-align: center !important; /* التأكيد على توسط النصوص في منتصف الخانات */
+    gap: 1rem;
+    padding: 1.1rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #334155;
+    border-radius: 0 !important; /* حواف حادة وقائمة تماماً */
+    line-height: 2.0; /* زيادة تباعد الأسطر لمنع التداخل */
+    transition: all 0.2s ease;
+    width: 100%;
+    max-width: 500px; /* العرض الأقصى للخانات لمنع الالتصاق بالحواف وتوسطها دائماً */
+    margin-left: auto !important;
+    margin-right: auto !important;
+}
+
+/* حاوية الروابط لضمان تمركزها */
+.mobile-menu-links {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem; /* مسافة التباعد بين السطور */
+    margin-bottom: 1.75rem;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.drawer-link:hover, .mobile-menu > a:hover {
+    background-color: #e5f5ec;
+    color: var(--primary);
+}
+
+/* بوابات الخدمات السريعة وعرضها المنسق */
+.mobile-menu-actions,
+.mobile-menu-portals {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-bottom: 1.5rem;
+    width: 100%;
+    max-width: 500px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* أزرار الخدمات داخل قائمة الموبايل وتوسيطها */
+.mobile-menu-actions .btn,
+.portal-item {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important; /* توسيط نصوص الأزرار */
+    padding: 1.2rem 1.25rem;
+    border-radius: 0 !important; /* حواف حادة وقائمة تماماً */
+    font-size: 0.85rem;
+    font-weight: bold;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.02);
+    line-height: 2.0;
+    transition: all 0.2s ease;
+    width: 100%;
+}
+
+.portal-item.mail, .mobile-menu-actions .btn-secondary {
+    background-color: rgba(255, 255, 255, 0.9);
+    border: 1px solid #d1ebd9;
+    color: #334155;
+}
+
+.portal-item.mail:hover, .mobile-menu-actions .btn-secondary:hover {
+    background-color: var(--primary);
+    color: #ffffff;
+    border-color: var(--primary);
+}
+
+.portal-item.teacher, .mobile-menu-actions .btn-primary {
+    background-color: #fffbeb;
+    border: 1px solid #fef3c7;
+    color: #92400e;
+}
+
+.portal-item.teacher:hover, .mobile-menu-actions .btn-primary:hover {
+    background-color: var(--secondary);
+    color: var(--text-dark);
+    border-color: var(--secondary);
+}
+
+/* فوتر القائمة المنسدلة */
+.mobile-menu-footer {
+    padding: 1.5rem;
+    border-top: 1px solid #d1ebd9;
+    text-align: center;
+    font-size: 0.65rem;
+    color: var(--text-muted);
+    background-color: #e5f5ec;
+    width: 100%;
+}
+
+/* ==========================================
+   13. شاشات التوافق ومواقع تداخل النصوص (Media Queries)
+   ========================================== */
+/* تتفعل عند الهاتف وأيضاً عند تصغير المتصفح في الحاسوب لأقل من 1150px تلقائياً */
+@media (max-width: 1150px) {
+    
+    body.menu-open .mobile-menu {
+        transform: translateY(0); /* تظهر القائمة فقط عند تصغير المتصفح وفتحها */
+        visibility: visible;
+        pointer-events: auto; /* تفعيل اللمس والتفاعل عند فتح القائمة */
+    }
+
+    body.menu-open .menu-backdrop {
+        display: block; /* يظهر الغطاء الشفاف فقط عند فتحها لالتقاط كليكات الإغلاق الخارجي */
+        opacity: 1;
+        pointer-events: auto; /* تفعيل لمس الغطاء للتوجيه والإغلاق */
+        visibility: visible;
+    }
+
+    .nav-links {
+        display: none;
+    }
+    
+    .nav-actions .btn {
+        display: none;
+    }
+    
+    .menu-toggle-btn {
+        display: block; /* يضمن ظهور زر الخطوط الثلاثة بوضوح على الهواتف والمتصفحات المصغرة */
+    }
+
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 3rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .top-bar {
+        display: none;
+    }
+
+    .hero-title {
+        font-size: 2rem;
+        line-height: 1.5;
+    }
+
+    .stats-box {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+
+    .border-left {
+        border-left: none;
+        padding-left: 0;
+    }
+
+    .border-top {
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+        padding-top: 1.5rem;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-header-flex {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}

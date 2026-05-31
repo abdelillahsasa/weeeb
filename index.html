@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بوابة جامعة ابن خلدون تيارت - واجهة عصرية</title>
+    
+    <!-- مكتبة الأيقونات الخارجية -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="style.html.css" rel="stylesheet" type="text/css">
+    <link href="css.css" rel="stylesheet" type="text/css">
+	
+    <!-- ربط ملف التفاعل الخارجي -->
+    <script type="text/javascript" src="script.js.js"></script>
+
+    <!-- التنسيقات الإضافية لتعديل الشعار البيضاوي الجديد -->
+    <style>
+        /* تنسيق منطقة الشعار ومحاذاتها */
+        .logo-area {
+            display: flex;
+            align-items: center;
+            gap: 15px; /* مسافة متناسقة بين الشعار والنصوص */
+        }
+
+        /* تنسيق الشعار البيضاوي الجديد لمنع أي اقتصاص */
+        .university-logo {
+            height: 60px;          /* ارتفاع مناسب يتناسق مع شريط الملاحة */
+            width: auto;           /* العرض يتمدد تلقائياً ليحافظ على الشكل البيضاوي الطبيعي دون تشويه */
+            object-fit: contain;   /* يضمن ظهور كافة تفاصيل الشعار كاملة دون قص */
+            display: block;
+            border-radius: 4px;    /* حواف ناعمة جداً غير حادة */
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. شريط الروابط السريعة العلوي -->
+    <div class="top-bar">
+        <div class="container top-bar-content">
+            <div class="top-bar-links">
+                <a href="#"><i class="fa-solid fa-gavel"></i> النصوص القانونية</a>
+                <span class="separator">|</span>
+                <a href="#"><i class="fa-solid fa-briefcase"></i> صفقات عمومية</a>
+                <span class="separator">|</span>
+                <a href="#"><i class="fa-solid fa-language"></i> التعليم المكثف للغات</a>
+                <span class="separator">|</span>
+                <a href="#"><i class="fa-solid fa-network-wired"></i> مركز الأنظمة والشبكات</a>
+            </div>
+            <div class="top-bar-actions">
+                <a href="#" class="rector-btn"><i class="fa-solid fa-pen-nib"></i> أكتب للمدير</a>
+                <span class="separator">|</span>
+                <button class="lang-btn">العربية</button>
+                <button class="lang-btn">Français</button>
+                <button class="lang-btn">English</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. شريط الملاحة الرئيسي -->
+    <nav class="main-navigation" id="mainNav">
+        <div class="container nav-content">
+            <!-- الشعار والاسم بعد التعديل البيضاوي -->
+            <div class="logo-area">
+                <img src="شعار.png" alt="شعار جامعة ابن خلدون تيارت" class="university-logo">
+                <div class="logo-text">
+                    <span class="university-name">جامعة ابن خلدون</span>
+                    <span class="university-location">تيارت - الجزائر</span>
+                </div>
+            </div>
+            
+            <!-- روابط التصفح -->
+            <div class="nav-links">
+                <a href="#" class="active-link">الرئيسية</a>
+                <a href="#about">عن الجامعة</a>
+                <a href="#platforms">المنصات الرقمية</a>
+                <a href="#faculties">الكليات والمعاهد</a>
+                <a href="#news">أخبار ومستجدات</a>
+            </div>
+
+            <!-- أزرار الخدمات السريعة -->
+            <div class="nav-actions">
+                <a href="#" class="btn btn-secondary"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</a>
+                <a href="#" class="btn btn-primary"><i class="fa-solid fa-graduation-cap"></i> صفحة الأستاذ</a>
+                
+                <!-- زر القائمة للهواتف المحمولة -->
+                <button class="menu-toggle-btn" id="menuToggle">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- قائمة الهواتف المنسدلة -->
+        <div class="mobile-menu" id="mobileMenu">
+            <a href="#">الرئيسية</a>
+            <a href="#about">عن الجامعة</a>
+            <a href="#platforms">المنصات الرقمية</a>
+            <a href="#faculties">الكليات والمعاهد</a>
+            <a href="#news">أخبار ومستجدات</a>
+            <div class="mobile-menu-actions">
+                <a href="#" class="btn btn-secondary">البريد الإلكتروني</a>
+                <a href="#" class="btn btn-primary">صفحة الأستاذ</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 3. القسم الترحيبي (البطل) -->
+    <section class="hero-section" id="about">
+        <div class="container hero-content">
+            <div class="hero-text-side">
+                <span class="badge">تأسست عام 1980</span>
+                <h1 class="hero-title">جامعة ابن خلدون تيارت</h1>
+                <p class="hero-description">
+                    أنشئت الجامعة منذ عام 1980 لتكون منارة من منارات الإشعاع العلمي والمعرفي والفكري بالجزائر. نسعى من خلال هذه البوابة الإلكترونيّة للتعريف برؤيتنا الاستشرافية ومشاريعنا المستقبلية من أجل تنمية مستدامة، وترسيخ ثقافة الاتصال بأسلوب معاصر بين أفراد الأسرة الجامعية والمجتمع.
+                </p>
+                <div class="hero-buttons">
+                    <a href="#platforms" class="btn btn-primary btn-large">الولوج للمنصات الرقمية</a>
+                    <a href="#faculties" class="btn btn-outline btn-large">تصفح الكليات والمعاهد</a>
+                </div>
+            </div>
+            
+            <!-- أرقام وإحصائيات الجامعة -->
+            <div class="stats-box">
+                <div class="stat-item border-left">
+                    <span class="stat-number">29.5K+</span>
+                    <span class="stat-label">طالب في مختلف الأطوار</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-number">1,200+</span>
+                    <span class="stat-label">أستاذ ومحاضر وباحث</span>
+                </div>
+                <div class="stat-item border-left border-top">
+                    <span class="stat-number">08</span>
+                    <span class="stat-label">كليات علمية وأدبية</span>
+                </div>
+                <div class="stat-item border-top">
+                    <span class="stat-number">01 + 03</span>
+                    <span class="stat-label">معهد و ملحقات جامعية</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. قسم المنصات والأرضيات الرقمية -->
+    <section class="section-padding" id="platforms">
+        <div class="container">
+            <div class="section-header">
+                <h2>المنصات والأرضيات الرقمية</h2>
+                <p>روابط الولوج المباشر المعتمدة والآمنة لجميع الفاعلين في الحقل الجامعي.</p>
+            </div>
+
+            <div class="grid-layout cols-3">
+                <!-- كارت 1 -->
+                <a href="#" class="card-link">
+                    <div class="card-icon"><i class="fa-solid fa-server"></i></div>
+                    <div class="card-body">
+                        <h3>أرضية البوجراس Progres</h3>
+                        <p>المنصة البيداغوجية لمتابعة المسار الدراسي وكشوف النقاط والتسجيلات للطلاب والأساتذة.</p>
+                    </div>
+                </a>
+
+                <!-- كارت 2 -->
+                <a href="#" class="card-link">
+                    <div class="card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+                    <div class="card-body">
+                        <h3>منصة موودل Moodle</h3>
+                        <p>بوابة التعليم الإلكتروني والدروس التفاعلية الموجهة لجميع التخصصات بالأطوار الثلاثة.</p>
+                    </div>
+                </a>
+
+                <!-- كارت 3 -->
+                <a href="#" class="card-link">
+                    <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+                    <div class="card-body">
+                        <h3>منصة المقالات العلمية ASJP</h3>
+                        <p>البوابة الجزائرية للمجلات العلمية لنشر ومراجعة البحوث والدراسات الأكاديمية.</p>
+                    </div>
+                </a>
+
+                <!-- كارت 4 -->
+                <a href="#" class="card-link">
+                    <div class="card-icon"><i class="fa-solid fa-users"></i></div>
+                    <div class="card-body">
+                        <h3>الملتقيات العلمية</h3>
+                        <p>فضاء تتبع ومتابعة المؤتمرات، الندوات، والمؤتمرات الوطنية والدولية المنظمة بالجامعة.</p>
+                    </div>
+                </a>
+
+                <!-- كارت 5 -->
+                <a href="#" class="card-link">
+                    <div class="card-icon"><i class="fa-solid fa-video"></i></div>
+                    <div class="card-body">
+                        <h3>المحاضرات والفيديوهات</h3>
+                        <p>مكتبة رقمية تفاعلية للمحاضرات المسجلة والمصورة الموجهة للتعليم عن بعد.</p>
+                    </div>
+                </a>
+
+                <!-- كارت 6 -->
+                <a href="#" class="card-link">
+                    <div class="card-icon"><i class="fa-solid fa-landmark"></i></div>
+                    <div class="card-body">
+                        <h3>الأقسام والصفحات المخصصة</h3>
+                        <p>الروابط الخارجية والمواقع الفرعية للأقسام والشعب الإدارية المختلفة بالجامعة.</p>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. قسم الكليات والمعاهد والملحقات -->
+    <section class="section-padding bg-gray" id="faculties">
+        <div class="container">
+            <div class="section-header">
+                <span class="sub-title">الهيكل الأكاديمي</span>
+                <h2>الكليات والمعاهد والملحقات</h2>
+                <p>تضم جامعة ابن خلدون تيارت 8 كليات رئيسية ومعهداً متخصصاً بالإضافة إلى 3 ملحقات جامعية.</p>
+            </div>
+
+            <h3 class="category-title">الكليات الثمانية</h3>
+            <div class="grid-layout cols-4 margin-bottom-large">
+                <a href="#" class="faculty-card">
+                    <h4>كلية الرياضيات والإعلام الآلي</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <h4>كلية العلوم التطبيقية</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <h4>كلية علوم المادة</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <h4>كلية علوم الطبيعة والحياة</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <h4>كلية الآداب واللغات</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <h4>كلية العلوم الاقتصادية والتجارية</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <h4>كلية العلوم الإنسانية والاجتماعية</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <h4>كلية الحقوق والعلوم السياسية</h4>
+                    <span class="card-action">زيارة موقع الكلية <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+            </div>
+
+            <h3 class="category-title">المعاهد والملحقات الجامعية</h3>
+            <div class="grid-layout cols-4">
+                <a href="#" class="faculty-card institute-card">
+                    <span class="card-badge">معهد متخصص</span>
+                    <h4>معهد العلوم البيطرية</h4>
+                    <span class="card-action">زيارة موقع المعهد <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <span class="card-badge-outline">ملحقة جامعة</span>
+                    <h4>ملحقة العلوم الطبية (الطب)</h4>
+                    <span class="card-action">تصفح الملحقة <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <span class="card-badge-outline">ملحقة جامعة</span>
+                    <h4>ملحقة بلدية السوقر</h4>
+                    <span class="card-action">تصفح الملحقة <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+                <a href="#" class="faculty-card">
+                    <span class="card-badge-outline">ملحقة جامعة</span>
+                    <h4>ملحقة بلدية قصر الشلالة</h4>
+                    <span class="card-action">تصفح الملحقة <i class="fa-solid fa-arrow-left"></i></span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. قسم الأخبار والمستجدات -->
+    <section class="section-padding" id="news">
+        <div class="container">
+            <div class="section-header-flex">
+                <div>
+                    <h2>آخر المستجدات والأحداث</h2>
+                    <p>تابع أخبار ونشاطات ومسابقات جامعة ابن خلدون أولاً بأول.</p>
+                </div>
+                <a href="#" class="view-all-link">جميع الأخبار والإعلانات <i class="fa-solid fa-arrow-left"></i></a>
+            </div>
+
+            <div class="grid-layout cols-3">
+                <article class="news-article">
+                    <div class="article-content">
+                        <span class="article-badge badge-green">الأنشطة العلمية</span>
+                        <h3>تنظيم الطبعة الثالثة للقاء الوطني للنوادي العلمية الإعلامية</h3>
+                        <p>تجسيداً للبرنامج السنوي للأنشطة الثقافية والرياضية، تعلن جامعة تيارت عن بدء فعاليات الطبعة الثالثة بمشاركة واسعة للنوادي...</p>
+                        <a href="#" class="read-more">متابعة التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+                    </div>
+                </article>
+
+                <article class="news-article">
+                    <div class="article-content">
+                        <span class="article-badge badge-amber">نيابة العلاقات الخارجية</span>
+                        <h3>منحة التنقل الأكاديمي مع جامعة غازي التركية في إطار برنامج Erasmus+</h3>
+                        <p>إعلان هام لفائدة الأساتذة والباحثين الراغبين في تقديم ملفات الترشح للاستفادة من حركية التنقل والتبادل المعرفي الأكاديمي...</p>
+                        <a href="#" class="read-more">متابعة التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+                    </div>
+                </article>
+
+                <article class="news-article">
+                    <div class="article-content">
+                        <span class="article-badge badge-red">دراسات ما بعد التدرج</span>
+                        <h3>نتائج مسابقة الدكتوراه لمدرسة ترقية اللغات الأجنبية</h3>
+                        <p>على المترشحين الناجحين في المسابقة التقرب من نيابة العمادة لما بعد التدرج بكلية الآداب واللغات لاستكمال ملفات التسجيل...</p>
+                        <a href="#" class="read-more">متابعة التفاصيل <i class="fa-solid fa-arrow-left"></i></a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. الفوتر (تذييل الصفحة) -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div class="footer-col">
+                <h4>جامعة ابن خلدون تيارت</h4>
+                <p>منارة علمية بيداغوجية، ومرفق عمومي للتعليم العالي والبحث العلمي يسعى لخدمة المجتمع وبناء الكوادر الوطنية منذ 1980.</p>
+                <div class="social-links">
+                    <a href="#"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#"><i class="fa-brands fa-twitter"></i></a>
+                    <a href="#"><i class="fa-brands fa-youtube"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>روابط سريعة وهامة</h4>
+                <ul class="footer-links-list">
+                    <li><a href="#">النصوص القانونية والتشريعية</a></li>
+                    <li><a href="#">تسيير الصفقات العمومية</a></li>
+                    <li><a href="#">مركز الأنظمة والشبكات</a></li>
+                    <li><a href="#">التعليم المكثف للغات بالجامعة</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>وزارات وهيئات وطنية</h4>
+                <ul class="footer-links-list">
+                    <li><a href="https://www.mesrs.dz" target="_blank">وزارة التعليم العالي والبحث العلمي</a></li>
+                    <li><a href="#">مركز البحث العلمي التقني CERIST</a></li>
+                    <li><a href="#">ديوان المطبوعات الجامعية OPU</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>اتصل بنا</h4>
+                <ul class="contact-list">
+                    <li><i class="fa-solid fa-location-dot"></i> مديرية الجامعة، مقابل ساحة جيش التحرير الوطني، طريق الجزائر، تيارت.</li>
+                    <li><i class="fa-solid fa-phone"></i> +213 (0)46 25 61 33</li>
+                    <li><i class="fa-solid fa-envelope"></i> administration@univ-tiaret.dz</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>&copy; 2026 جامعة ابن خلدون تيارت - الجزائر. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
